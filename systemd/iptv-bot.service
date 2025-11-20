@@ -1,0 +1,12 @@
+[Unit]
+Description=IPTV Telegram Bot
+After=network.target
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/iptv-bot
+Environment="PYTHONUNBUFFERED=1"
+ExecStart=/opt/iptv-bot/venv/bin/python bot/main.py
+Restart=always
+[Install]
+WantedBy=multi-user.target
